@@ -4,7 +4,7 @@
 
 程序解码 BPC 四进制脉宽时间码，在 **OLED 屏幕** 与 **串口（115200 波特率，纯输出、无交互命令）** 上同步显示公历时间、星期、**8421 BCD** 编码时间值与接收状态。
 
-> **备注**：工程内 [platformio.ini](./platformio.ini) 仍保留了原 `esp01_1m` 环境配置（含扩展板原理图 [Schematic_esp01clock_2022-10-17.pdf](./Schematic_esp01clock_2022-10-17.pdf) 与 3D 图 [esp01-ext-3d.png](./esp01-ext-3d.png)），当前默认编译环境为 **`nodemcuv2`**。
+> **备注**：工程内 [platformio.ini](./platformio.ini) 默认编译环境为 **`nodemcuv2`**，同时保留了原 `esp01_1m` 环境配置备查。
 
 ---
 
@@ -151,7 +151,7 @@ Mode    : Polarity=AUTO | Pullup=OFF | Debug=ON | DoubleVerify=OFF
 ## 目录结构
 
 ```text
-esp01_ext_bpc/
+nodemcu_bpc/
 ├── include/
 │   └── config.h                          # 引脚（NodeMCU + OLED / ESP-01）、极性、脉宽阈值
 ├── lib/
@@ -164,8 +164,6 @@ esp01_ext_bpc/
 │   └── test_bpc_decoder/
 │       └── test_bpc_decoder.cpp          # BPC 解码器单元测试
 ├── platformio.ini                        # PlatformIO 工程配置（默认 nodemcuv2）
-├── Schematic_esp01clock_2022-10-17.pdf   # 旧版 ESP-01 扩展板原理图（备查）
-├── esp01-ext-3d.png                      # 旧版 ESP-01 扩展板 3D 图（备查）
 ├── .gitignore
 └── README.md
 ```
